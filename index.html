@@ -51,19 +51,40 @@
   <h2 class="section-title reveal">Who I Am</h2>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I'm a Computer Science student at Ben-Gurion University with a passion for building real, working software. I thrive on picking up new technologies fast and turning ideas into code.</p>
-      <p>I embrace AI tools as a core part of my engineering workflow — using them not as a shortcut, but as a force multiplier to ship better work, faster.</p>
-      <p>Currently exploring Python, JavaScript, and web development while laying a strong foundation in algorithms and data structures.</p>
+      <p>I'm a Computer Science student at Ben-Gurion University who builds working, tested software in Python: AI applications on top of LLMs, real-time computer vision, and developer tools.</p>
+      <p>My recent projects include a RAG chatbot built from scratch that cites the pages behind every answer, an AI agent that groups failing CI tests by root cause, a driver-drowsiness monitor that runs in real time on a laptop CPU, and a QA toolkit for object-detection datasets.</p>
+      <p>At university I also work closer to the system: in C and Assembly on Linux I wrote a shell, a linker and an ELF reader.</p>
+      <p>Testing is part of how I build. Each of these projects has a pytest suite that runs in GitHub Actions CI. Where a project makes claims about quality, it measures them with evaluations (hit@k, F1, faithfulness) and reports the limitations next to the results.</p>
+      <p>I use AI tools as part of my engineering workflow, and I check their output the same way I check my own: with tests.</p>
     </div>
-    <div class="skills-grid reveal">
-      <div class="skill-item"><div class="skill-dot"></div>Python</div>
-      <div class="skill-item"><div class="skill-dot"></div>JavaScript</div>
-      <div class="skill-item"><div class="skill-dot"></div>C / C++</div>
-      <div class="skill-item"><div class="skill-dot"></div>Java</div>
-      <div class="skill-item"><div class="skill-dot"></div>HTML5 / CSS3</div>
-      <div class="skill-item"><div class="skill-dot"></div>SQL</div>
-      <div class="skill-item"><div class="skill-dot"></div>Git / GitHub</div>
-      <div class="skill-item"><div class="skill-dot"></div>Linux</div>
+    <div class="skills-col reveal">
+      <div class="skills-heading">core</div>
+      <div class="skills-grid">
+        <div class="skill-item skill-core"><div class="skill-dot"></div>Python</div>
+        <div class="skill-item skill-core"><div class="skill-dot"></div>pytest</div>
+        <div class="skill-item skill-core"><div class="skill-dot"></div>Test Automation</div>
+        <div class="skill-item skill-core"><div class="skill-dot"></div>GitHub Actions CI</div>
+      </div>
+      <div class="skills-heading">also used in my projects</div>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div>LLM APIs (Gemini, Claude)</div>
+        <div class="skill-item"><div class="skill-dot"></div>RAG / Embeddings</div>
+        <div class="skill-item"><div class="skill-dot"></div>AI Agents / MCP</div>
+        <div class="skill-item"><div class="skill-dot"></div>OpenCV / MediaPipe</div>
+        <div class="skill-item"><div class="skill-dot"></div>NumPy / Pandas</div>
+        <div class="skill-item"><div class="skill-dot"></div>Matplotlib</div>
+        <div class="skill-item"><div class="skill-dot"></div>Streamlit</div>
+        <div class="skill-item"><div class="skill-dot"></div>SQL / SQLite</div>
+        <div class="skill-item"><div class="skill-dot"></div>Git / GitHub</div>
+        <div class="skill-item"><div class="skill-dot"></div>HTML / CSS / JavaScript</div>
+      </div>
+      <div class="skills-heading">from university coursework</div>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div>C / C++</div>
+        <div class="skill-item"><div class="skill-dot"></div>Java</div>
+        <div class="skill-item"><div class="skill-dot"></div>Assembly</div>
+        <div class="skill-item"><div class="skill-dot"></div>Linux systems programming</div>
+      </div>
     </div>
   </div>
 </section>
@@ -224,14 +245,13 @@
     </a>
 
     <a class="project-card reveal" href="https://github.com/Sujud1/sql-practice" target="_blank">
-      <div class="project-num">project_07.sql</div>
-      <div class="project-title">SQL Data Analysis</div>
-      <div class="project-desc">SQL-style data analysis on a student dataset using Python. Covers filtering, grouping, aggregation, ranking, and statistical summaries.</div>
+      <div class="project-num">project_07.py</div>
+      <div class="project-title">Student Data Analysis</div>
+      <div class="project-desc">A plain-Python script that analyzes a small student dataset stored as a list of dictionaries. Using list comprehensions and built-ins, it filters students by grade, finds the average and top student per subject, counts students per city, ranks everyone by grade and prints overall statistics.</div>
       <div class="project-tags">
         <span class="tag">Python</span>
-        <span class="tag">SQL</span>
+        <span class="tag">Data Structures</span>
         <span class="tag">Data Analysis</span>
-        <span class="tag">Algorithms</span>
       </div>
       <div class="project-link">View on GitHub &rarr;</div>
     </a>

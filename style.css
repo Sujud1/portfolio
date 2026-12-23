@@ -433,6 +433,29 @@ section {
   box-shadow: 0 4px 16px rgba(232, 0, 110, 0.14);
 }
 
+.skills-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--lilac);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.skills-grid + .skills-heading { margin-top: 26px; }
+
+.skill-item.skill-core {
+  background: linear-gradient(135deg, rgba(232, 0, 110, 0.10), rgba(176, 101, 208, 0.10));
+  border-color: var(--accent2);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.skill-core .skill-dot {
+  background: linear-gradient(135deg, var(--accent), var(--lilac));
+  box-shadow: 0 0 6px rgba(232, 0, 110, 0.5);
+}
+
 .skill-dot {
   width: 6px;
   height: 6px;
