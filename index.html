@@ -1,465 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sujud Alatrash | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sujud Alatrash | Portfolio</title>
+<meta name="description" content="Sujud Alatrash, computer science student at Ben-Gurion University. AI applications, computer vision, network monitoring and developer tools, all tested and measured.">
+<meta name="theme-color" content="#fce8f0">
+<link rel="icon" type="image/webp" href="assets/char/face-1.webp">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursor-ring"></div>
-<canvas id="bg-canvas"></canvas>
-
-<nav>
-  <div class="nav-logo">✦ sujud.dev</div>
-  <div class="nav-links">
+<header class="bar">
+  <a class="bar-name" href="#top">✦ sujud.dev</a>
+  <nav aria-label="Main">
     <a href="#about">about</a>
     <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
     <a href="#contact">contact</a>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<div class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">♡ &gt; hello_world.py</div>
-    <h1>Sujud<br><span class="name-gradient">Alatrash</span></h1>
-    <div class="hero-sub">
-      Computer Science Student @ Ben-Gurion University<br>
-      <span class="typing" id="typing-text"></span>
-    </div>
-    <div class="hero-btns">
-      <a href="#projects" class="btn-primary">✦ View Projects</a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
-    </div>
-  </div>
-  <div class="hero-deco" aria-hidden="true">
-    <span>🩷</span>
-    <span>💻</span>
-    <span>✦</span>
-  </div>
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    scroll to explore
-  </div>
-</div>
+<main id="top">
 
-<section id="about">
-  <div class="section-label">01 &mdash; about</div>
-  <h2 class="section-title reveal">Who I Am</h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>I'm a Computer Science student at Ben-Gurion University who builds working, tested software in Python: AI applications on top of LLMs, real-time computer vision, and developer tools.</p>
-      <p>My recent projects include a RAG chatbot built from scratch that cites the pages behind every answer, an AI agent that groups failing CI tests by root cause, a driver-drowsiness monitor that runs in real time on a laptop CPU, and a QA toolkit for object-detection datasets.</p>
-      <p>At university I also work closer to the system: in C and Assembly on Linux I wrote a shell, a linker and an ELF reader.</p>
-      <p>Testing is part of how I build. Each of these projects has a pytest suite that runs in GitHub Actions CI. Where a project makes claims about quality, it measures them with evaluations (hit@k, F1, faithfulness) and reports the limitations next to the results.</p>
-      <p>I use AI tools as part of my engineering workflow, and I check their output the same way I check my own: with tests.</p>
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="stage">
+    <div class="bits" id="bits" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="hero-tag">♡ &gt; hello_world.py</div>
+      <h1>Sujud <br><span>Alatrash</span></h1>
+      <p>I build software, break it on purpose, and measure what happens.</p>
+      <p class="hero-role">Computer Science student @ Ben-Gurion University</p>
+      <div class="hero-btns"><a class="btn" href="#projects">✦ View projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     </div>
-    <div class="skills-col reveal">
-      <div class="skills-heading">core</div>
-      <div class="skills-grid">
-        <div class="skill-item skill-core"><div class="skill-dot"></div>Python</div>
-        <div class="skill-item skill-core"><div class="skill-dot"></div>pytest</div>
-        <div class="skill-item skill-core"><div class="skill-dot"></div>Test Automation</div>
-        <div class="skill-item skill-core"><div class="skill-dot"></div>GitHub Actions CI</div>
-      </div>
-      <div class="skills-heading">also used in my projects</div>
-      <div class="skills-grid">
-        <div class="skill-item"><div class="skill-dot"></div>LLM APIs (Gemini, Claude)</div>
-        <div class="skill-item"><div class="skill-dot"></div>RAG / Embeddings</div>
-        <div class="skill-item"><div class="skill-dot"></div>AI Agents / MCP</div>
-        <div class="skill-item"><div class="skill-dot"></div>OpenCV / MediaPipe</div>
-        <div class="skill-item"><div class="skill-dot"></div>NumPy / Pandas</div>
-        <div class="skill-item"><div class="skill-dot"></div>Matplotlib</div>
-        <div class="skill-item"><div class="skill-dot"></div>Streamlit</div>
-        <div class="skill-item"><div class="skill-dot"></div>SQL / SQLite</div>
-        <div class="skill-item"><div class="skill-dot"></div>Git / GitHub</div>
-        <div class="skill-item"><div class="skill-dot"></div>HTML / CSS / JavaScript</div>
-      </div>
-      <div class="skills-heading">from university coursework</div>
-      <div class="skills-grid">
-        <div class="skill-item"><div class="skill-dot"></div>C / C++</div>
-        <div class="skill-item"><div class="skill-dot"></div>Java</div>
-        <div class="skill-item"><div class="skill-dot"></div>Assembly</div>
-        <div class="skill-item"><div class="skill-dot"></div>Linux systems programming</div>
-      </div>
+    <div class="char" id="char">
+      <div class="body"><img src="assets/char/front.webp" width="840" height="1074" alt="Illustrated character of Sujud in a purple hijab and a blue denim top, holding an open laptop"></div>
+      <div class="screen" id="screen" aria-hidden="true"><p><span id="typed"></span><i></i></p></div>
+    </div>
+    <p class="hero-hint" id="hint">Scroll into the laptop</p>
+  </div>
+</section>
+
+<section class="intro" id="about" aria-label="About me">
+  <div class="about">
+    <h2>Who I Am</h2>
+    <p class="read" data-read>I'm <img class="face" src="assets/char/face-1.webp" alt=""> a Computer Science student at Ben-Gurion University who builds working, tested software in Python: AI applications on top of LLMs, real-time computer vision, and developer tools.</p>
+    <p class="read" data-read>My recent projects include a RAG chatbot built from scratch that cites the pages behind every answer, an AI agent that groups failing CI tests by root cause, a driver-drowsiness monitor that runs in real time on a laptop CPU, and a QA toolkit for object-detection datasets.</p>
+    <p class="read" data-read>At university I also work closer to the system: in C and Assembly on Linux I wrote a shell, a linker and an ELF reader.</p>
+    <p class="read" data-read>Testing is part of how I build.  Each of these projects has a pytest suite that runs in GitHub Actions CI. Where a project makes claims about quality, it measures them with evaluations (hit@k, F1, faithfulness) and reports the limitations next to the results.</p>
+    <p class="read" data-read>I use AI tools  as part of my engineering workflow, and I check their output the same way I check my own: with tests.</p>
+  </div>
+</section>
+
+<section class="work" id="projects" aria-label="Projects">
+  <div class="work-stage">
+    <div class="work-head">
+      <h2>Five projects, all measured</h2>
+      <ol class="lamps" id="lamps">
+        <li><button type="button">Network monitor</button></li>
+        <li><button type="button">PDF chatbot</button></li>
+        <li><button type="button">CI failure agent</button></li>
+        <li><button type="button">Drowsiness monitor</button></li>
+        <li><button type="button">Dataset QA</button></li>
+      </ol>
+    </div>
+
+    <div class="slides" id="slides">
+
+      <article class="slide">
+        <div class="shot"><div class="demo net" data-demo="network" role="group" aria-label="Simulation of the monitoring dashboard. A button breaks the network, the lab target turns red and an email goes out."></div></div>
+        <div class="info">
+          <h3>Network Telemetry Monitor</h3>
+          <p>A C++17 collector pings targets every second and measures latency, packet loss and traffic. Prometheus stores the data, Grafana shows it live, and an email goes out when something breaks. One container exists only to be broken, so detection can be timed.</p>
+          <dl><div><dt>faults detected</dt><dd>10 / 10</dd></div><div><dt>median time to detect</dt><dd>37.6 s</dd></div><div><dt>false alarms in 15 min</dt><dd>0</dd></div></dl>
+          <p class="stack">C++17, Linux, Docker, Prometheus, Grafana, Alertmanager</p>
+          <a class="go" href="https://github.com/Sujud1/net-telemetry-monitor" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><div class="demo chat" data-demo="chat" role="img" aria-label="Replay of a chat: a question about a PDF, the passage found, the cited answer and the claim check"></div></div>
+        <div class="info">
+          <h3>PDF RAG Chatbot</h3>
+          <p>Chat with your PDFs and get answers with page citations. The whole pipeline is built from scratch, without LangChain: hybrid search, summaries, answers in the user’s language, and an optional check of every claim against its source.</p>
+          <dl><div><dt>hit@4 retrieval</dt><dd>100%</dd></div><div><dt>faithfulness</dt><dd>96–99%</dd></div><div><dt>tests</dt><dd>165</dd></div></dl>
+          <p class="stack">Python, LLMs, embeddings, BM25, Gemini / Claude, Streamlit</p>
+          <a class="go" href="https://github.com/Sujud1/rag-bot" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><div class="demo ci" data-demo="ci" role="img" aria-label="Replay: eight failing tests gather into three root causes: environment, dependency and code bug"></div></div>
+        <div class="info">
+          <h3>CI Failure Agent</h3>
+          <p>Reads failing CI runs and groups failures that share one root cause. An agent then investigates each group using the source, the tests and the git diff, and reports a category, a confidence and a suggested fix. Runs as a CLI, a GitHub Action or an MCP server.</p>
+          <dl><div><dt>cluster purity</dt><dd>1.00</dd></div><div><dt>clustering F1</dt><dd>0.88</dd></div><div><dt>category accuracy, rules</dt><dd>86%</dd></div></dl>
+          <p class="stack">Python, LLM agents, MCP, TF-IDF clustering, GitHub Actions</p>
+          <a class="go" href="https://github.com/Sujud1/ci-failure-agent" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><div class="demo film"><img src="assets/projects/drowsiness.jpg" data-live="assets/projects/drowsiness.webp" width="640" height="386" alt="Demo video: a man’s long eye closure triggers DROWSY, then a football player looks away and triggers DISTRACTED"></div></div>
+        <div class="info">
+          <h3>Driver Drowsiness Monitor</h3>
+          <p>Watches a driver through a webcam, in real time, on a laptop CPU. It tracks blinks, eye closure, yawns and head pose, then decides between alert, drowsy and distracted, and beeps when it matters.</p>
+          <dl><div><dt>eye-closure F1</dt><dd>89%</dd></div><div><dt>FPS on CPU</dt><dd>27–50</dd></div><div><dt>tests</dt><dd>144</dd></div></dl>
+          <p class="stack">Python, OpenCV, MediaPipe</p>
+          <p class="credit">Demo: CC BY-SA 3.0, clips by Clément Bucco-Lechat and FC SEOUL</p>
+          <a class="go" href="https://github.com/Sujud1/driver-drowsiness-monitor" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><div class="demo scan" data-demo="scan" data-src="assets/projects/apollo11-checked.webp" role="img" aria-label="Replay: a scan of the Apollo 11 crew portrait drafts a box around each of the three faces"></div></div>
+        <div class="info">
+          <h3>Dataset QA Toolkit</h3>
+          <p>Checks object-detection datasets before anyone trains on them. It finds broken labels, measures class balance and size coverage, writes a report of the gaps, converts between COCO and YOLO, and drafts face boxes for a human to review.</p>
+          <dl><div><dt>label checks</dt><dd>12</dd></div><div><dt>tests</dt><dd>67</dd></div><div><dt>coverage</dt><dd>~94%</dd></div></dl>
+          <p class="stack">Python, pandas, OpenCV, Matplotlib</p>
+          <p class="credit">Photo: Apollo 11 crew, NASA, public domain</p>
+          <a class="go" href="https://github.com/Sujud1/dataset-qa-toolkit" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
+    </div>
+
+    <canvas class="trace" id="trace" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section class="more" id="skills" aria-label="Skills and earlier projects">
+  <div class="cols">
+    <div>
+      <h2>What I work with</h2>
+      <dl class="skills">
+        <div><dt>Most often</dt><dd>Python, pytest, test automation, GitHub Actions CI, Git</dd></div>
+        <div><dt>Systems</dt><dd>C++17, C, Assembly, Linux systems programming, Docker, Prometheus, Grafana</dd></div>
+        <div><dt>AI and vision</dt><dd>LLM APIs (Gemini, Claude), RAG, embeddings, AI agents, MCP, OpenCV, MediaPipe</dd></div>
+        <div><dt>Data and web</dt><dd>pandas, NumPy, Matplotlib, SQL, SQLite, Streamlit, HTML, CSS, JavaScript</dd></div>
+        <div><dt>Coursework</dt><dd>Java</dd></div>
+        <div><dt>Languages</dt><dd>Arabic, Hebrew, English</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Earlier projects</h2>
+      <ul class="earlier">
+        <li><a href="https://github.com/Sujud1/weather-etl-pipeline" target="_blank" rel="noopener"><b>Weather ETL Pipeline</b><span>Pulls live weather data, cleans it with pandas, stores it in SQLite and draws a dashboard.</span></a></li>
+        <li><a href="https://github.com/Sujud1/Expense-Tracker" target="_blank" rel="noopener"><b>Expense Tracker CLI</b><span>Logs, sorts and sums personal expenses from the command line.</span></a></li>
+        <li><a href="https://github.com/Sujud1/student-data-analysis" target="_blank" rel="noopener"><b>Student Data Analysis</b><span>Averages, rankings and top students per subject, in plain Python.</span></a></li>
+        <li><a href="https://github.com/Sujud1/portfolio" target="_blank" rel="noopener"><b>This website</b><span>HTML, CSS and JavaScript, with a WebGL shader that makes the character breathe and blink.</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="projects">
-  <div class="section-label">02 &mdash; projects</div>
-  <h2 class="section-title reveal">What I've Built</h2>
-
-  <div class="featured-grid">
-
-    <article class="project-card featured-card reveal">
-      <a class="project-media" href="https://github.com/Sujud1/rag-bot" target="_blank" rel="noopener">
-        <img src="assets/projects/rag-bot.png" alt="Streamlit app showing a cited answer about a sample PDF, followed by the automatic answer check that labels each claim" loading="lazy">
-      </a>
-      <div class="project-body">
-        <div class="project-num">project_01.py &middot; AI / RAG</div>
-        <div class="project-title">PDF RAG Chatbot</div>
-        <div class="project-desc">Chat with your PDFs and get answers grounded in the documents, with page citations. A retrieval-augmented generation pipeline built from scratch (no LangChain): hybrid search (embeddings + BM25), per-index relevance calibration, map-reduce summaries, answers in the user's language, and an optional LLM judge that checks every claim against its cited source.</div>
-        <ul class="project-results">
-          <li><strong>100%</strong><span>hit@4 retrieval</span></li>
-          <li><strong>0.95</strong><span>best MRR</span></li>
-          <li><strong>96&ndash;99%</strong><span>faithfulness</span></li>
-          <li><strong>165</strong><span>tests + CI</span></li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">RAG</span>
-          <span class="tag">LLMs</span>
-          <span class="tag">Gemini / Claude</span>
-          <span class="tag">BM25</span>
-          <span class="tag">sentence-transformers</span>
-          <span class="tag">Streamlit</span>
-        </div>
-        <a class="project-link" href="https://github.com/Sujud1/rag-bot" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card featured-card reveal">
-      <a class="project-media" href="https://github.com/Sujud1/dataset-qa-toolkit" target="_blank" rel="noopener">
-        <img src="assets/projects/dataset-qa-preannotate.jpg" alt="Draft face bounding boxes drawn by the YuNet pre-annotator on the Apollo 11 crew portrait" loading="lazy">
-      </a>
-      <div class="project-body">
-        <div class="project-num">project_02.py &middot; Computer Vision / Data</div>
-        <div class="project-title">Dataset QA Toolkit</div>
-        <div class="project-desc">A CLI that checks object-detection datasets (COCO JSON or YOLO txt) before training. It finds broken labels, measures class balance and size coverage, writes a self-contained HTML report of the gaps, converts COCO &harr; YOLO, makes stratified splits and pre-annotates faces with OpenCV's YuNet.</div>
-        <ul class="project-results">
-          <li><strong>12</strong><span>label checks</span></li>
-          <li><strong>67</strong><span>tests</span></li>
-          <li><strong>~94%</strong><span>coverage</span></li>
-          <li><strong>CI</strong><span>Ubuntu + Windows</span></li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">Matplotlib</span>
-          <span class="tag">COCO / YOLO</span>
-          <span class="tag">pytest</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-        <div class="project-credit">Photo: Apollo 11 crew, NASA (public domain)</div>
-        <a class="project-link" href="https://github.com/Sujud1/dataset-qa-toolkit" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card featured-card reveal">
-      <a class="project-media" href="https://github.com/Sujud1/driver-drowsiness-monitor" target="_blank" rel="noopener">
-        <img src="assets/projects/drowsiness-demo.gif" alt="Demo: blinks are counted, a long eye closure triggers DROWSY and a head turn triggers DISTRACTED" loading="lazy">
-      </a>
-      <div class="project-body">
-        <div class="project-num">project_03.py &middot; Computer Vision / Real-time</div>
-        <div class="project-title">Driver Drowsiness Monitor</div>
-        <div class="project-desc">Real-time driver monitoring on a laptop CPU from a webcam or video. It tracks blinks, eye closure, PERCLOS, yawns and head pose with YuNet + MediaPipe landmarks, then a state machine decides ALERT / DROWSY / DISTRACTED with an overlay and a warning beep. Offline mode writes a CSV timeline and an HTML report.</div>
-        <ul class="project-results">
-          <li><strong>89%</strong><span>eye-closure F1</span></li>
-          <li><strong>27&ndash;50</strong><span>FPS on CPU</span></li>
-          <li><strong>144</strong><span>tests</span></li>
-          <li><strong>97%</strong><span>coverage</span></li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">MediaPipe</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">Computer Vision</span>
-          <span class="tag">State Machine</span>
-          <span class="tag">pytest</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-        <div class="project-credit">Demo GIF: CC BY-SA 3.0 (clips by Cl&eacute;ment Bucco-Lechat and FC SEOUL)</div>
-        <a class="project-link" href="https://github.com/Sujud1/driver-drowsiness-monitor" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card featured-card reveal">
-      <a class="project-media project-terminal" href="https://github.com/Sujud1/ci-failure-agent" target="_blank" rel="noopener" aria-label="ci-failure-agent on GitHub">
-<pre><span class="t-dim">$</span> cfa analyze junit.xml --repo .
-<span class="t-accent">8 failures -&gt; 3 root causes</span>
-
-<span class="t-mint">[1]</span> 3 failure(s)  KeyError: 'WEATHER_API_KEY'
-    category: <span class="t-lilac">environment</span>
-<span class="t-mint">[2]</span> 3 failure(s)  TypeError: fetch_json() got
-    an unexpected keyword argument 'timeout'
-    category: <span class="t-lilac">dependency</span>
-<span class="t-mint">[3]</span> 2 failure(s)  AssertionError @ test_units.py:5
-    category: <span class="t-lilac">code_bug</span></pre>
-      </a>
-      <div class="project-body">
-        <div class="project-num">project_04.py &middot; AI Agents / DevTools</div>
-        <div class="project-title">CI Failure Agent</div>
-        <div class="project-desc">An AI agent that triages failing CI runs. It parses JUnit XML and CI logs, groups failures that share a root cause, then investigates each group with read-only repo tools (source, tests, git diff) and reports a category, confidence and suggested fix. Ships as a CLI, an MCP server for Claude Code and a GitHub Action that comments on PRs, with a bug-injection benchmark comparing rule-based and LLM modes.</div>
-        <ul class="project-results">
-          <li><strong>1.00</strong><span>cluster purity</span></li>
-          <li><strong>0.88</strong><span>clustering F1</span></li>
-          <li><strong>86%</strong><span>category acc. (rules)</span></li>
-          <li><strong>0.86</strong><span>fix score (LLM)</span></li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">LLM Agents</span>
-          <span class="tag">MCP</span>
-          <span class="tag">Gemini</span>
-          <span class="tag">TF-IDF Clustering</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-        <a class="project-link" href="https://github.com/Sujud1/ci-failure-agent" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="subsection-label reveal">earlier projects</div>
-  <div class="projects-grid">
-
-    <a class="project-card reveal" href="https://github.com/Sujud1/Expense-Tracker" target="_blank">
-      <div class="project-num">project_05.py</div>
-      <div class="project-title">Expense Tracker CLI</div>
-      <div class="project-desc">A command-line application to log, categorize, and summarize personal expenses. Data persists automatically between sessions using JSON file storage.</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">JSON</span>
-        <span class="tag">CLI</span>
-        <span class="tag">File I/O</span>
-      </div>
-      <div class="project-link">View on GitHub &rarr;</div>
-    </a>
-
-    <a class="project-card reveal" href="https://github.com/Sujud1/portfolio" target="_blank">
-      <div class="project-num">project_06.html</div>
-      <div class="project-title">Portfolio Website</div>
-      <div class="project-desc">This site — a responsive personal portfolio built from scratch with HTML, CSS, and JavaScript. Features animations, a 3D background, and a custom cursor.</div>
-      <div class="project-tags">
-        <span class="tag">HTML5</span>
-        <span class="tag">CSS3</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Three.js</span>
-      </div>
-      <div class="project-link">View on GitHub &rarr;</div>
-    </a>
-
-    <a class="project-card reveal" href="https://github.com/Sujud1/student-data-analysis" target="_blank">
-      <div class="project-num">project_07.py</div>
-      <div class="project-title">Student Data Analysis</div>
-      <div class="project-desc">A plain-Python script that analyzes a small student dataset stored as a list of dictionaries. Using list comprehensions and built-ins, it filters students by grade, finds the average and top student per subject, counts students per city, ranks everyone by grade and prints overall statistics.</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Data Structures</span>
-        <span class="tag">Data Analysis</span>
-      </div>
-      <div class="project-link">View on GitHub &rarr;</div>
-    </a>
-
-    <a class="project-card reveal" href="https://github.com/Sujud1/weather-etl-pipeline" target="_blank">
-      <div class="project-num">project_08.py</div>
-      <div class="project-title">Weather ETL Pipeline</div>
-      <div class="project-desc">An end-to-end data engineering pipeline that extracts real-time weather data from a public API, transforms and cleans it with Pandas, loads it into a structured SQLite database, and auto-generates a multi-chart analytics dashboard.</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">Matplotlib</span>
-        <span class="tag">ETL</span>
-        <span class="tag">Data Engineering</span>
-      </div>
-      <div class="project-link">View on GitHub &rarr;</div>
-    </a>
-
-  </div>
+<section class="contact" id="contact" aria-label="Contact">
+  <p class="read" data-read><img class="face" src="assets/char/face-2.webp" alt=""> I’m open to internships, student positions and collaborations. Email me at <a class="chip" href="mailto:sogodal@post.bgu.ac.il">sogodal@post.bgu.ac.il</a> or find me on <a href="https://www.linkedin.com/in/sujud-alatrash-aa2805363" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Sujud1" target="_blank" rel="noopener">GitHub.</a></p>
+  <div class="bye"><div class="body" id="bye"><img src="assets/char/front.webp" width="840" height="1074" loading="lazy" alt="Sujud’s character saying goodbye"></div><span aria-hidden="true">talk soon! ♡</span></div>
+  <footer>© 2026 Sujud Alatrash <a href="tel:+972506418908">050-641-8908</a></footer>
 </section>
+</main>
 
-<section id="contact">
-  <div class="section-label">03 &mdash; contact</div>
-  <div class="contact-inner reveal">
-    <h2>Let's Connect ✦</h2>
-    <p>// open to internships, collaborations, and new opportunities</p>
-    <div class="contact-links">
-      <div style="position: relative; display: inline-block;">
-        <span id="email-btn" class="contact-link">✉ Email</span>
-        <div id="email-tooltip">sogodal@post.bgu.ac.il</div>
-      </div>
-      <a href="tel:+972506418908" class="contact-link">📱 050-641-8908</a>
-      <a href="https://www.linkedin.com/in/sujud-alatrash-aa2805363" target="_blank" class="contact-link">in LinkedIn</a>
-      <a href="https://github.com/Sujud1" target="_blank" class="contact-link">&lt;/&gt; GitHub</a>
-    </div>
+<aside class="cli" id="cli">
+  <button type="button" id="cliBtn" aria-expanded="false" aria-controls="cliBox"><span>~$</span> terminal</button>
+  <div id="cliBox" hidden>
+    <div id="cliOut" role="log" aria-live="polite"></div>
+    <form id="cliForm"><label for="cliIn">~$</label><input id="cliIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form>
   </div>
-</section>
+</aside>
 
-<footer>
-  &copy; 2026 Sujud Alatrash &mdash; built with HTML, CSS &amp; JS ♡
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-  // ── Custom Cursor ──
-  const cursor = document.getElementById('cursor');
-  const ring   = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top  = my + 'px';
-  });
-
-  (function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(animRing);
-  })();
-
-  document.querySelectorAll('a, button, .contact-link').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; ring.style.opacity = '0.2'; });
-    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)';   ring.style.opacity = '0.6'; });
-  });
-
-  // ── Three.js Animated Background ──
-  const canvas   = document.getElementById('bg-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.z = 5;
-
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  const C1 = new THREE.Color(0xe8006e);
-  const C2 = new THREE.Color(0x5bbfb5);
-  const C3 = new THREE.Color(0xb065d0);
-  const objects = [];
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const symbols = ['{ }', '</>', 'def', '[]', '=>', 'git', 'py', 'SQL', '♡', '✦', '★', 'if()'];
-
-  function makeSprite(text, color) {
-    const cvs = document.createElement('canvas');
-    cvs.width = 256; cvs.height = 128;
-    const ctx = cvs.getContext('2d');
-    ctx.clearRect(0, 0, 256, 128);
-    ctx.font = 'bold 50px JetBrains Mono, monospace';
-    ctx.fillStyle = '#' + color.getHexString();
-    ctx.globalAlpha = 0.22;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 128, 64);
-    const tex = new THREE.CanvasTexture(cvs);
-    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.5, depthWrite: false });
-    const sprite = new THREE.Sprite(mat);
-    const s = rnd(0.5, 1.2);
-    sprite.scale.set(s * 2, s, 1);
-    sprite.position.set(rnd(-9, 9), rnd(-6, 6), rnd(-4, 0));
-    sprite.userData = { vy: rnd(-0.0015, 0.0015), vx: rnd(-0.0008, 0.0008), phase: Math.random() * Math.PI * 2 };
-    scene.add(sprite);
-    objects.push(sprite);
-  }
-
-  symbols.forEach((sym, i) => {
-    const color = [C1, C2, C3][i % 3];
-    makeSprite(sym, color);
-    if (sym.length <= 2) makeSprite(sym, color);
-  });
-
-  [
-    new THREE.IcosahedronGeometry(0.35, 0),
-    new THREE.OctahedronGeometry(0.30, 0),
-    new THREE.TetrahedronGeometry(0.32, 0),
-    new THREE.IcosahedronGeometry(0.25, 0),
-    new THREE.OctahedronGeometry(0.42, 0)
-  ].forEach((geo, i) => {
-    const mat  = new THREE.MeshBasicMaterial({ color: [C1, C2, C3][i % 3], wireframe: true, transparent: true, opacity: 0.10 });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(rnd(-8, 8), rnd(-5, 5), rnd(-3, 1));
-    mesh.userData = { rx: rnd(0.002, 0.007), ry: rnd(0.002, 0.007), vy: rnd(-0.002, 0.002), phase: Math.random() * Math.PI * 2 };
-    scene.add(mesh);
-    objects.push(mesh);
-  });
-
-  const dotGeo = new THREE.BufferGeometry();
-  const p = new Float32Array(180 * 3);
-  for (let i = 0; i < 180; i++) { p[i*3] = rnd(-10,10); p[i*3+1] = rnd(-7,7); p[i*3+2] = rnd(-5,0); }
-  dotGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  scene.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({ color: 0xe8006e, size: 0.032, transparent: true, opacity: 0.25 })));
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
-
-  const clock = new THREE.Clock();
-  (function animate() {
-    requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-    objects.forEach(obj => {
-      if (obj.isSprite) {
-        obj.position.y += obj.userData.vy;
-        obj.position.x += obj.userData.vx;
-        obj.position.y += Math.sin(t + obj.userData.phase) * 0.0008;
-        if (obj.position.y >  7) obj.position.y = -7;
-        if (obj.position.y < -7) obj.position.y =  7;
-        if (obj.position.x > 10) obj.position.x = -10;
-        if (obj.position.x <-10) obj.position.x =  10;
-      } else {
-        obj.rotation.x += obj.userData.rx;
-        obj.rotation.y += obj.userData.ry;
-        obj.position.y += obj.userData.vy;
-        obj.position.y += Math.sin(t * 0.5 + obj.userData.phase) * 0.0015;
-        if (obj.position.y >  6) obj.position.y = -6;
-        if (obj.position.y < -6) obj.position.y =  6;
-      }
-    });
-    camera.position.x += (mouseX * 0.3 - camera.position.x) * 0.02;
-    camera.position.y += (-mouseY * 0.2 - camera.position.y) * 0.02;
-    camera.lookAt(scene.position);
-    renderer.render(scene, camera);
-  })();
-
-  // ── Typing Effect ──
-  const phrases = ['building real software. 💻', 'learning every day. 🩷', 'passionate about CS. ✦', 'open to internships. 🌸'];
-  let pi = 0, ci = 0, deleting = false;
-  const el = document.getElementById('typing-text');
-  function type() {
-    const phrase = phrases[pi];
-    if (!deleting) {
-      el.textContent = phrase.slice(0, ++ci);
-      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
-    } else {
-      el.textContent = phrase.slice(0, --ci);
-      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-    }
-    setTimeout(type, deleting ? 45 : 85);
-  }
-  type();
-
-  // ── Scroll Reveal ──
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
-
-  // ── Email Tooltip ──
-  const emailBtn     = document.getElementById('email-btn');
-  const emailTooltip = document.getElementById('email-tooltip');
-  emailBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    emailTooltip.style.display = 'block';
-    setTimeout(() => { emailTooltip.style.display = 'none'; }, 3000);
-  });
-  document.addEventListener('click', () => { emailTooltip.style.display = 'none'; });
-</script>
+<link id="headMotion" rel="preload" as="image" href="assets/char/motion.png">
+<link id="headSheet" rel="preload" as="image" href="assets/char/head.webp">
+<script src="character.js"></script>
+<script src="demos.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
