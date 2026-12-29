@@ -200,7 +200,7 @@
     whoami: () => 'Sujud Alatrash\nComputer Science, Ben-Gurion University\nArabic, Hebrew, English',
     ls: () => list.map((t, i) => `${i + 1}  ${t}`).join('\n'),
     cd: n => { const i = parseInt(n, 10) - 1; if (!slides[i]) return 'Try a number from 1 to ' + list.length; goTo(i); return 'Opening ' + list[i]; },
-    ping: () => '5 projects sent, 5 received, 0% loss',
+    ping: () => `${list.length} projects sent, ${list.length} received, 0% loss`,
     contact: () => { $('#contact').scrollIntoView(); return 'sogodal@post.bgu.ac.il'; },
     hi: () => { all.forEach(c => { c.nod = 0.35; c.blinkAt = 0; }); return 'hi! ♡'; },
     clear: () => { out.textContent = ''; }

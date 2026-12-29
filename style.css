@@ -111,10 +111,11 @@ a.chip:hover{background:var(--plum);color:#fff}
 .trace{display:none}
 
 @media (min-width:900px) and (min-height:600px){
-  .js .work{height:600vh}
+  .js .work{height:700vh}
   .js .work-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
-  .js .work-head{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-top:72px}
-  .js .lamps{display:flex;gap:24px}
+  .js .work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding-top:72px}
+  .js .lamps{display:flex;gap:clamp(12px,1.25vw,24px)}
+  .js .work h2,.js .lamps button{white-space:nowrap}
   .js .slides{position:relative;flex:1;min-height:0}
   .js .slide{position:absolute;inset:0;padding:22px var(--pad) 8px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);align-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .js .slide.on{opacity:1;visibility:visible}
@@ -198,6 +199,37 @@ footer{position:absolute;left:var(--pad);bottom:28px;display:grid;gap:4px;font-s
 .demo>*{font-size:clamp(11px,2.05cqw,17px)}
 .film{aspect-ratio:640/386}
 .film img{width:100%;height:100%}
+.desk{background:#fff7fb;color:#2d1a24;display:grid;grid-template:auto auto/1fr 1.1fr;gap:5% 4%;padding:4.5%;align-content:center}
+.desk>*{font-size:clamp(11px,2.65cqw,23px)}
+.desk small{display:block;font:600 .85em/1.4 var(--mono);color:#8a4d6c;margin-bottom:.35em}
+.dk-top{grid-column:1/-1;display:flex;align-items:center;gap:1em}
+.dk-top b{font-family:var(--mono)}
+.dk-top span{color:#8a4d6c;font-size:.9em}
+.dk-card,.dk-sug{background:#fff;border:1px solid #f0c9dc;border-radius:10px;padding:1.1em}
+.dk-in{border:1px solid #e3b9cd;border-radius:7px;padding:.45em .7em;line-height:1.4;min-height:2.4em;white-space:nowrap;transition:background .4s,border-color .4s}
+.desk.typing .dk-title{border-color:var(--accent)}
+.desk.typing .dk-title::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.2em;background:var(--accent)}
+.dk-row{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:.8em 0 1.1em}
+.desk.ok .dk-cat{background:#def3ec;border-color:#5bbfb5;color:#0c5f49;font-weight:700}
+.dk-btn{display:inline-block;border-radius:7px;padding:.5em 1em;font-weight:700;line-height:1.3;border:1px solid transparent;transition:transform .12s,background .3s,color .3s}
+.dk-btn.down{transform:scale(.92)}
+.dk-create,.dk-yes{background:var(--accent);color:#fff}
+.desk.saved .dk-create{background:#f7e3ed;color:#8a4d6c}
+.dk-edit{border-color:#e3b9cd;margin-left:.6em}
+.dk-side{position:relative}
+.dk-wait{position:absolute;left:0;top:1em;font:500 .9em/1.4 var(--mono);color:#8a4d6c;opacity:0;transition:opacity .25s}
+.desk.saved .dk-wait{opacity:1}.desk.sug .dk-wait{opacity:0}
+.dk-sug{height:100%;opacity:0;transform:translateY(8px);transition:.3s;line-height:1.5}
+.desk.sug .dk-sug{opacity:1;transform:none}
+.dk-sug b{display:block;font-size:1.1em;margin-bottom:.3em}
+.dk-act{position:relative;margin-top:1em}
+.dk-act .dk-btn{transition:transform .12s,opacity .25s}
+.desk.ok .dk-act .dk-btn{opacity:0}
+.dk-act em{position:absolute;left:0;top:0;font-style:normal;font-weight:700;white-space:nowrap;background:#def3ec;color:#0c5f49;border-radius:7px;padding:.5em .8em;line-height:1.3;opacity:0;transition:opacity .3s}
+.desk.ok .dk-act em{opacity:1}
+.dk-cur{position:absolute;width:1.3em;height:1.6em;fill:#2d1a24;stroke:#fff;stroke-width:1.2;opacity:0;transition:left .7s cubic-bezier(.3,.7,.2,1),top .7s cubic-bezier(.3,.7,.2,1),opacity .25s}
+.desk.cur .dk-cur{opacity:1}
+
 .net{background:#15101a;display:grid;grid-template-rows:auto auto 1fr auto;gap:2.6%;padding:2.6%}
 .nt-top{display:flex;align-items:center;gap:1em}
 .nt-top b{font-family:var(--mono)}
@@ -268,6 +300,8 @@ footer{position:absolute;left:var(--pad);bottom:28px;display:grid;gap:4px;font-s
 }
 @media (max-width:640px){
   .chat{aspect-ratio:1/1.02}
+  .desk{aspect-ratio:auto;grid-template:none/1fr;gap:12px}
+  .desk>*{font-size:clamp(11px,3.5cqw,17px)}
   .ci{aspect-ratio:16/11.5}
 }
 @media (max-width:899px) and (max-height:620px){

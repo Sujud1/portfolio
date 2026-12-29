@@ -46,7 +46,7 @@
   <div class="about">
     <h2>Who I Am</h2>
     <p class="read" data-read>I'm <img class="face" src="assets/char/face-1.webp" alt=""> a Computer Science student at Ben-Gurion University who builds working, tested software in Python: AI applications on top of LLMs, real-time computer vision, and developer tools.</p>
-    <p class="read" data-read>My recent projects include a RAG chatbot built from scratch that cites the pages behind every answer, an AI agent that groups failing CI tests by root cause, a driver-drowsiness monitor that runs in real time on a laptop CPU, and a QA toolkit for object-detection datasets.</p>
+    <p class="read" data-read>My recent projects include a full-stack IT support ticket system with AI suggestions, a RAG chatbot built from scratch that cites the pages behind every answer, an AI agent that groups failing CI tests by root cause, a driver-drowsiness monitor that runs in real time on a laptop CPU, and a QA toolkit for object-detection datasets.</p>
     <p class="read" data-read>At university I also work closer to the system: in C and Assembly on Linux I wrote a shell, a linker and an ELF reader.</p>
     <p class="read" data-read>Testing is part of how I build.  Each of these projects has a pytest suite that runs in GitHub Actions CI. Where a project makes claims about quality, it measures them with evaluations (hit@k, F1, faithfulness) and reports the limitations next to the results.</p>
     <p class="read" data-read>I use AI tools  as part of my engineering workflow, and I check their output the same way I check my own: with tests.</p>
@@ -56,8 +56,9 @@
 <section class="work" id="projects" aria-label="Projects">
   <div class="work-stage">
     <div class="work-head">
-      <h2>Five projects, all measured</h2>
+      <h2>Six projects, built and tested</h2>
       <ol class="lamps" id="lamps">
+        <li><button type="button">HelpDesk AI</button></li>
         <li><button type="button">Network monitor</button></li>
         <li><button type="button">PDF chatbot</button></li>
         <li><button type="button">CI failure agent</button></li>
@@ -67,6 +68,17 @@
     </div>
 
     <div class="slides" id="slides">
+
+      <article class="slide">
+        <div class="shot"><div class="demo desk" data-demo="desk" role="img" aria-label="Simulation: a ticket called VPN is not working is created with category Other and priority Medium. The AI suggests Network, medium priority. A person clicks Accept and the category changes to Network."></div></div>
+        <div class="info">
+          <h3>HelpDesk AI</h3>
+          <p>A full-stack IT support ticket system. When a ticket is created, an LLM suggests a category and priority with a short reason, and a person accepts or edits it. If the AI is unavailable, keyword rules take over, so creating a ticket never depends on it.</p>
+          <dl><div><dt>backend tests</dt><dd>90</dd></div><div><dt>AI changes without a person’s approval</dt><dd>0</dd></div></dl>
+          <p class="stack">React, FastAPI, SQLAlchemy, SQLite, Gemini, pytest, GitHub Actions</p>
+          <a class="go" href="https://github.com/Sujud1/helpdesk-ai" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
 
       <article class="slide">
         <div class="shot"><div class="demo net" data-demo="network" role="group" aria-label="Simulation of the monitoring dashboard. A button breaks the network, the lab target turns red and an email goes out."></div></div>
@@ -138,7 +150,7 @@
         <div><dt>Most often</dt><dd>Python, pytest, test automation, GitHub Actions CI, Git</dd></div>
         <div><dt>Systems</dt><dd>C++17, C, Assembly, Linux systems programming, Docker, Prometheus, Grafana</dd></div>
         <div><dt>AI and vision</dt><dd>LLM APIs (Gemini, Claude), RAG, embeddings, AI agents, MCP, OpenCV, MediaPipe</dd></div>
-        <div><dt>Data and web</dt><dd>pandas, NumPy, Matplotlib, SQL, SQLite, Streamlit, HTML, CSS, JavaScript</dd></div>
+        <div><dt>Data and web</dt><dd>pandas, NumPy, Matplotlib, SQL, SQLite, SQLAlchemy, FastAPI, React, Streamlit, HTML, CSS, JavaScript</dd></div>
         <div><dt>Coursework</dt><dd>Java</dd></div>
         <div><dt>Languages</dt><dd>Arabic, Hebrew, English</dd></div>
       </dl>

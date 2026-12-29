@@ -15,7 +15,36 @@ const Demos = (() => {
   }
   const type = async (node, text, wait, ms = 28) => { for (let i = 1; i <= text.length; i++) { node.textContent = text.slice(0, i); await wait(ms); } };
 
-  /* 1. network monitor: a simulation you can break yourself, 10x faster than real time */
+  /* 1. help desk: a ticket is created, the AI suggests, a person accepts */
+  function desk(root) {
+    root.innerHTML = `<div class="dk-top"><b>HelpDesk AI</b><span>simulation</span></div>
+      <div class="dk-card"><small>Title</small><p class="dk-in dk-title"><span></span></p>
+      <div class="dk-row"><div><small>Category</small><p class="dk-in dk-cat"></p></div><div><small>Priority</small><p class="dk-in">Medium</p></div></div>
+      <span class="dk-btn dk-create"></span></div>
+      <div class="dk-side"><p class="dk-wait">Asking for a suggestion…</p><div class="dk-sug"><small>AI suggestion</small><b>Network, medium priority</b><p>The user cannot connect to the VPN, which disturbs their work.</p>
+      <div class="dk-act"><span class="dk-btn dk-yes">Accept</span><span class="dk-btn dk-edit">Edit</span><em>✓ Accepted by a person</em></div></div></div>
+      <svg class="dk-cur" viewBox="0 0 16 20"><path d="M1 1v15l4-3.6 2.7 6 2.6-1.2-2.7-5.8H13z"/></svg>`;
+    const T = 'VPN is not working', $ = s => root.querySelector(s);
+    const title = $('.dk-title span'), cat = $('.dk-cat'), create = $('.dk-create'), yes = $('.dk-yes'), cur = $('.dk-cur');
+    const set = c => { root.className = 'demo desk ' + c; };
+    const fill = (t, c, b) => { title.textContent = t; cat.textContent = c; create.textContent = b; };
+    // percentages, so the pointer stays on its button at any size
+    const point = b => { const r = root.getBoundingClientRect(), q = b.getBoundingClientRect(); cur.style.left = 100 * (q.left + q.width * 0.6 - r.left) / r.width + '%'; cur.style.top = 100 * (q.top + q.height * 0.5 - r.top) / r.height + '%'; };
+    const click = async (b, wait) => { point(b); await wait(850); b.classList.add('down'); await wait(170); b.classList.remove('down'); };
+    const L = loop(async wait => {
+      set(''); fill('', 'Other', 'Create ticket'); [create, yes].forEach(b => b.classList.remove('down')); cur.style.left = '46%'; cur.style.top = '88%'; await wait(600);
+      set('typing'); await type(title, T, wait, 60); set(''); await wait(500);
+      set('cur'); await click(create, wait); create.textContent = 'Ticket saved'; set('cur saved'); await wait(1400);
+      set('cur saved sug'); await wait(2200);
+      await click(yes, wait); set('cur saved sug ok'); cat.textContent = 'Network'; await wait(900);
+      set('saved sug ok'); await wait(4200);
+    });
+    L.still = () => { fill(T, 'Network', 'Ticket saved'); set('saved sug ok'); };
+    fill('', 'Other', 'Create ticket');
+    return L;
+  }
+
+  /* 2. network monitor: a simulation you can break yourself, 10x faster than real time */
   function network(root) {
     root.innerHTML = `<div class="nt-top"><b>net-telemetry</b><span class="nt-note">simulation, 10x speed</span><button type="button" class="nt-break">Break the network</button></div>
       <div class="nt-tiles">${['cloudflare', 'google', 'lab'].map(n => `<div class="nt-t" data-n="${n}"><p>${n}</p><div><i>UP</i><i data-k="loss">0.0%</i><i data-k="ms">16 ms</i></div></div>`).join('')}</div>
@@ -68,7 +97,7 @@ const Demos = (() => {
     return { start() { clearInterval(timer); reset(); btn.textContent = 'Break the network'; btn.disabled = false; tick(); timer = setInterval(tick, 200); }, stop() { clearInterval(timer); }, still() { paint(hist[hist.length - 1]); } };
   }
 
-  /* 2. chatbot: question, answer with a citation, then the claim check */
+  /* 3. chatbot: question, answer with a citation, then the claim check */
   function chat(root) {
     root.innerHTML = `<div class="ch-pdf"><b>sample.pdf</b><div class="ch-page"><s></s><s></s><s></s><s class="hit"></s><s class="hit"></s><s></s><s></s><s></s><s></s></div><small></small></div>
       <div class="ch-talk"><div class="ch-q"><span></span></div><div class="ch-a"><p><span></span><sup>[1]</sup></p>
@@ -89,7 +118,7 @@ const Demos = (() => {
     return L;
   }
 
-  /* 3. CI agent: eight failures gather into three causes */
+  /* 4. CI agent: eight failures gather into three causes */
   function ci(root) {
     root.innerHTML = `<div class="ci-cmd"><span>$</span> <b></b></div><div class="ci-dots">${'<i>F</i>'.repeat(8)}</div><div class="ci-sum"></div>
       <div class="ci-g">${[['KeyError: WEATHER_API_KEY', 'environment'], ["TypeError: unexpected argument 'timeout'", 'dependency'], ['AssertionError in test_units.py', 'code_bug']].map(x => `<div><p>${x[0]}</p><em>${x[1]}</em></div>`).join('')}</div>`;
@@ -106,7 +135,7 @@ const Demos = (() => {
     return L;
   }
 
-  /* 5. dataset QA: a scan line uncovers what the tool found */
+  /* 6. dataset QA: a scan line uncovers what the tool found */
   function scan(root) {
     const src = root.dataset.src;
     root.innerHTML = `<img class="under" src="${src}" alt=""><img class="over" src="${src}" alt=""><div class="sc-line"></div><div class="sc-log"></div>`;
@@ -123,5 +152,5 @@ const Demos = (() => {
     L.still = () => { at(1); add('3 draft boxes, ready for review'); };
     return L;
   }
-  return { network, chat, ci, scan };
+  return { desk, network, chat, ci, scan };
 })();
