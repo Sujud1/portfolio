@@ -56,8 +56,9 @@
 <section class="work" id="projects" aria-label="Projects">
   <div class="work-stage">
     <div class="work-head">
-      <h2>Six projects, built and tested</h2>
+      <h2>Seven projects, built and tested</h2>
       <ol class="lamps" id="lamps">
+        <li><button type="button">Robot arm</button></li>
         <li><button type="button">HelpDesk AI</button></li>
         <li><button type="button">Network monitor</button></li>
         <li><button type="button">PDF chatbot</button></li>
@@ -68,6 +69,17 @@
     </div>
 
     <div class="slides" id="slides">
+
+      <article class="slide">
+        <div class="shot"><div class="demo arm" data-demo="arm" role="img" aria-label="Simulation: a robot arm with three joints moves smoothly from target to target. It turns red while it touches a box, then reaches the next target."></div></div>
+        <div class="info">
+          <h3>Robot Arm Simulator</h3>
+          <p>A 3D simulator of a 3-joint robot arm. Pick a target and the arm works out its own joint angles and moves there smoothly. It turns red when it touches an obstacle.</p>
+          <dl><div><dt>unit tests</dt><dd>40</dd></div><div><dt>arm positions checked</dt><dd>20,615</dd></div></dl>
+          <p class="stack">C++17, raylib, CMake, GitHub Actions</p>
+          <a class="go" href="https://github.com/Sujud1/robot-arm-simulator" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </article>
 
       <article class="slide">
         <div class="shot"><div class="demo desk" data-demo="desk" role="img" aria-label="Simulation: a ticket called VPN is not working is created with category Other and priority Medium. The AI suggests Network, medium priority. A person clicks Accept and the category changes to Network."></div></div>
@@ -148,7 +160,7 @@
       <h2>What I work with</h2>
       <dl class="skills">
         <div><dt>Most often</dt><dd>Python, pytest, test automation, GitHub Actions CI, Git</dd></div>
-        <div><dt>Systems</dt><dd>C++17, C, Assembly, Linux systems programming, Docker, Prometheus, Grafana</dd></div>
+        <div><dt>Systems</dt><dd>C++17, C, Assembly, Linux systems programming, Docker, Prometheus, Grafana, raylib, CMake</dd></div>
         <div><dt>AI and vision</dt><dd>LLM APIs (Gemini, Claude), RAG, embeddings, AI agents, MCP, OpenCV, MediaPipe</dd></div>
         <div><dt>Data and web</dt><dd>pandas, NumPy, Matplotlib, SQL, SQLite, SQLAlchemy, FastAPI, React, Streamlit, HTML, CSS, JavaScript</dd></div>
         <div><dt>Coursework</dt><dd>Java</dd></div>

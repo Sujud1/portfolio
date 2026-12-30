@@ -111,11 +111,12 @@ a.chip:hover{background:var(--plum);color:#fff}
 .trace{display:none}
 
 @media (min-width:900px) and (min-height:600px){
-  .js .work{height:700vh}
+  .js .work{height:800vh}
   .js .work-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
   .js .work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding-top:72px}
   .js .lamps{display:flex;gap:clamp(12px,1.25vw,24px)}
   .js .work h2,.js .lamps button{white-space:nowrap}
+  .js .lamps button{font-size:clamp(13px,1.45vw,15px)}
   .js .slides{position:relative;flex:1;min-height:0}
   .js .slide{position:absolute;inset:0;padding:22px var(--pad) 8px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);align-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .js .slide.on{opacity:1;visibility:visible}
@@ -199,6 +200,15 @@ footer{position:absolute;left:var(--pad);bottom:28px;display:grid;gap:4px;font-s
 .demo>*{font-size:clamp(11px,2.05cqw,17px)}
 .film{aspect-ratio:640/386}
 .film img{width:100%;height:100%}
+.arm{background:radial-gradient(circle at 50% 45%,#3a1d2e,#180b13 75%)}
+.arm canvas{position:absolute;inset:0;width:100%;height:100%}
+.ar-top{position:absolute;left:3cqw;right:3cqw;top:3cqw;display:flex;align-items:center;gap:1em}
+.ar-top b,.ar-ang{font-family:var(--mono)}
+.ar-top span{color:#b795a9;font-size:.9em}
+.ar-top em{margin-left:auto;font-style:normal;font-weight:700;color:#7dd8ce}
+.ar-top em.hit{color:#ff8ba0}
+.ar-ang{position:absolute;left:3cqw;bottom:3cqw;display:grid;line-height:1.5;color:#d9b9ca;white-space:nowrap}
+
 .desk{background:#fff7fb;color:#2d1a24;display:grid;grid-template:auto auto/1fr 1.1fr;gap:5% 4%;padding:4.5%;align-content:center}
 .desk>*{font-size:clamp(11px,2.65cqw,23px)}
 .desk small{display:block;font:600 .85em/1.4 var(--mono);color:#8a4d6c;margin-bottom:.35em}
